@@ -1,0 +1,156 @@
+Build a full-stack web application prototype for a marketing analytics tool that provides daily ad performance insights in simple language.
+
+Tech stack:
+- Frontend: React (simple UI, clean dashboard)
+- Backend: Node.js with Express
+- No database needed (use mock data / in-memory storage)
+- No real API integrations (simulate ad data)
+
+---------------------------------------
+
+APP CONCEPT:
+This app helps businesses understand their ad performance (Meta Ads) by showing:
+1. Key metrics
+2. Detected issues (based on rules)
+3. AI-style insights (simulated)
+
+---------------------------------------
+
+FEATURES TO BUILD:
+
+1. LANDING PAGE
+- Title: "Ad Insight Assistant"
+- Subtitle: "Get daily insights on what’s wrong with your ads and how to fix it"
+- Button: "Get Started"
+
+---------------------------------------
+
+2. ONBOARDING PAGE (FORM)
+
+Fields:
+- Connect Meta Ads (just a dummy button, no real OAuth)
+- Dropdown: Business Goal
+  Options:
+    - Get more purchases
+    - Get more leads
+    - Increase traffic
+
+- Dropdown: Conversion Event
+  Options:
+    - Purchase
+    - Add to Cart
+    - WhatsApp Message
+    - Form Submission
+
+- Input field:
+    Target CPA (number input)
+
+- Input field:
+    Daily Budget (number input)
+
+- Dropdown:
+    Delivery Method
+    - Email
+    - WhatsApp
+
+- Submit button → redirects to dashboard
+
+---------------------------------------
+
+3. MOCK AD DATA (HARDCODE THIS IN BACKEND)
+
+Example data:
+{
+  spend: 3200,
+  impressions: 45000,
+  clicks: 900,
+  ctr: 2.0,
+  cpc: 3.55,
+  frequency: 4.2,
+  conversions: 5,
+  cpa: 640,
+  previous_ctr: 2.7
+}
+
+---------------------------------------
+
+4. RULE ENGINE (BACKEND LOGIC)
+
+Implement these rules:
+
+- If CPA > target CPA → flag "High CPA"
+- If CTR dropped more than 20% vs previous_ctr → flag "CTR Drop"
+- If frequency > 3.5 → flag "Audience Fatigue"
+- If spend > 2000 AND conversions < 3 → flag "Low Conversion Efficiency"
+
+Return all triggered flags
+
+---------------------------------------
+
+5. INSIGHT GENERATOR (SIMULATED AI)
+
+Write a function that converts flags into a readable message.
+
+Example output:
+
+"Your cost per purchase is higher than your target. CTR has dropped and frequency is high, indicating audience fatigue. You may be overspending without enough conversions.
+
+Recommended actions:
+- Refresh your ad creatives
+- Try a new audience or reduce budget"
+
+Make this dynamic based on triggered flags.
+
+---------------------------------------
+
+6. DASHBOARD PAGE
+
+Display:
+
+SECTION 1: Ad Health Status
+- If 2+ major issues → "POOR 🔴"
+- If 1 issue → "AVERAGE 🟠"
+- If none → "GOOD 🟢"
+
+SECTION 2: Metrics Cards
+- CPA
+- CTR
+- Frequency
+- Conversions
+
+SECTION 3: Detected Issues
+- List all triggered flags
+
+SECTION 4: Insight Box
+- Show generated AI-style explanation
+
+SECTION 5: Recommended Actions
+- Bullet points (from generator)
+
+---------------------------------------
+
+7. UI STYLE
+
+- Keep it minimal and clean
+- Use cards and sections
+- No complex charts
+- Focus on readability
+
+---------------------------------------
+
+8. BONUS (IF POSSIBLE)
+
+- Add a "Simulate Next Day" button that randomly changes data and refreshes insights
+
+---------------------------------------
+
+GOAL:
+
+This is a prototype only. Focus on:
+- Clean flow
+- Working rule engine
+- Clear insight output
+
+Do NOT add authentication, database, or real APIs.
+
+---------------------------------------

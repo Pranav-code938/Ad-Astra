@@ -1,0 +1,220 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: ads
+    description: Ad analytics operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /ads/metrics:
+    get:
+      operationId: getAdMetrics
+      tags: [ads]
+      summary: Get current ad metrics
+      description: Returns current mock ad performance metrics
+      responses:
+        "200":
+          description: Ad metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdMetricsResponse"
+
+  /ads/analyze:
+    post:
+      operationId: analyzeAds
+      tags: [ads]
+      summary: Analyze ad performance
+      description: Runs the rule engine and generates insights based on user configuration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeAdsRequest"
+      responses:
+        "200":
+          description: Analysis result with flags and insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeAdsResponse"
+
+  /ads/simulate:
+    post:
+      operationId: simulateNextDay
+      tags: [ads]
+      summary: Simulate next day ad data
+      description: Randomly changes ad metrics to simulate a new day, then re-analyzes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeAdsRequest"
+      responses:
+        "200":
+          description: New simulated metrics with analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulateResponse"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    AdMetrics:
+      type: object
+      properties:
+        spend:
+          type: number
+        impressions:
+          type: number
+        clicks:
+          type: number
+        ctr:
+          type: number
+        cpc:
+          type: number
+        frequency:
+          type: number
+        conversions:
+          type: number
+        cpa:
+          type: number
+        previous_ctr:
+          type: number
+      required:
+        - spend
+        - impressions
+        - clicks
+        - ctr
+        - cpc
+        - frequency
+        - conversions
+        - cpa
+        - previous_ctr
+
+    AdMetricsResponse:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/AdMetrics"
+      required:
+        - metrics
+
+    AdFlag:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        severity:
+          type: string
+          enum: [critical, warning, info]
+        description:
+          type: string
+      required:
+        - id
+        - label
+        - severity
+        - description
+
+    AnalyzeAdsRequest:
+      type: object
+      properties:
+        targetCpa:
+          type: number
+        dailyBudget:
+          type: number
+        businessGoal:
+          type: string
+        conversionEvent:
+          type: string
+        deliveryMethod:
+          type: string
+      required:
+        - targetCpa
+        - dailyBudget
+        - businessGoal
+        - conversionEvent
+        - deliveryMethod
+
+    AnalyzeAdsResponse:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/AdMetrics"
+        flags:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdFlag"
+        healthStatus:
+          type: string
+          enum: [GOOD, AVERAGE, POOR]
+        insight:
+          type: string
+        recommendedActions:
+          type: array
+          items:
+            type: string
+      required:
+        - metrics
+        - flags
+        - healthStatus
+        - insight
+        - recommendedActions
+
+    SimulateResponse:
+      type: object
+      properties:
+        metrics:
+          $ref: "#/components/schemas/AdMetrics"
+        flags:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdFlag"
+        healthStatus:
+          type: string
+          enum: [GOOD, AVERAGE, POOR]
+        insight:
+          type: string
+        recommendedActions:
+          type: array
+          items:
+            type: string
+      required:
+        - metrics
+        - flags
+        - healthStatus
+        - insight
+        - recommendedActions

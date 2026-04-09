@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Ad Astra"
+version = "1.0.0"
+id = "artifacts/ad-astra"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24041
+
+[services.development]
+run = "pnpm --filter @workspace/ad-astra run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ad-astra", "run", "build" ]
+publicDir = "artifacts/ad-astra/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24041"
+BASE_PATH = "/"
